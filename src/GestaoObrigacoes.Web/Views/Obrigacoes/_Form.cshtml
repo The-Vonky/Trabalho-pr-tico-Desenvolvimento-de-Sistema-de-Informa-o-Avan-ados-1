@@ -1,0 +1,44 @@
+@model ObrigacaoViewModel
+
+<div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+<input type="hidden" asp-for="Id" />
+
+<div class="mb-3">
+    <label asp-for="EmpresaId" class="form-label"></label>
+    <select asp-for="EmpresaId" asp-items="Model.Empresas" class="form-select">
+        <option value="">-- Selecione a empresa --</option>
+    </select>
+    <span asp-validation-for="EmpresaId"></span>
+    @if (Model.Empresas is null || !Model.Empresas.Any())
+    {
+        <div class="form-text text-danger">
+            Nenhuma empresa cadastrada. <a asp-controller="Empresas" asp-action="Create">Cadastre uma empresa</a> primeiro.
+        </div>
+    }
+</div>
+
+<div class="mb-3">
+    <label asp-for="Descricao" class="form-label"></label>
+    <input asp-for="Descricao" class="form-control" maxlength="120" placeholder="Ex.: DAS 11/2026, DARF IRPJ, FGTS" />
+    <span asp-validation-for="Descricao"></span>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-3">
+        <label asp-for="Valor" class="form-label"></label>
+        <input asp-for="Valor" type="number" step="0.01" min="0.01" class="form-control" />
+        <span asp-validation-for="Valor"></span>
+    </div>
+    <div class="col-md-4 mb-3">
+        <label asp-for="DataVencimento" class="form-label"></label>
+        <input asp-for="DataVencimento" type="date" class="form-control" />
+        <span asp-validation-for="DataVencimento"></span>
+    </div>
+    <div class="col-md-4 mb-3 d-flex align-items-end">
+        <div class="form-check form-switch mb-2">
+            <input asp-for="Paga" class="form-check-input" />
+            <label asp-for="Paga" class="form-check-label"></label>
+        </div>
+    </div>
+</div>

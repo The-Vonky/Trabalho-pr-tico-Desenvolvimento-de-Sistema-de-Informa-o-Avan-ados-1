@@ -1,0 +1,26 @@
+@model EmpresaViewModel
+
+<div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+<input type="hidden" asp-for="Id" />
+
+<div class="mb-3">
+    <label asp-for="RazaoSocial" class="form-label"></label>
+    <input asp-for="RazaoSocial" class="form-control" maxlength="150" />
+    <span asp-validation-for="RazaoSocial"></span>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="Cnpj" class="form-label"></label>
+        <input asp-for="Cnpj" class="form-control" placeholder="00.000.000/0000-00" maxlength="18" />
+        <span asp-validation-for="Cnpj"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="RegimeTributario" class="form-label"></label>
+        <select asp-for="RegimeTributario" asp-items="Html.GetEnumSelectList<RegimeTributario>()" class="form-select">
+            <option value="">-- Selecione --</option>
+        </select>
+        <span asp-validation-for="RegimeTributario"></span>
+    </div>
+</div>

@@ -1,0 +1,101 @@
+@baseUrl = http://localhost:5080
+
+### ===================== EMPRESAS (entidade pai) =====================
+
+### Listar empresas
+GET {{baseUrl}}/api/empresas
+
+### Cadastrar empresa (201 Created)
+POST {{baseUrl}}/api/empresas
+Content-Type: application/json
+
+{
+  "razaoSocial": "Padaria Pão Dourado Ltda",
+  "cnpj": "11.222.333/0001-81",
+  "regimeTributario": "SimplesNacional"
+}
+
+### Cadastrar segunda empresa (201 Created)
+POST {{baseUrl}}/api/empresas
+Content-Type: application/json
+
+{
+  "razaoSocial": "Auto Peças Patos Ltda",
+  "cnpj": "11444777000161",
+  "regimeTributario": "LucroPresumido"
+}
+
+### CNPJ inválido (400 Bad Request — regra de negócio)
+POST {{baseUrl}}/api/empresas
+Content-Type: application/json
+
+{
+  "razaoSocial": "Empresa Teste",
+  "cnpj": "12345678000100",
+  "regimeTributario": "LucroReal"
+}
+
+### ===================== OBRIGAÇÕES (entidade filha) =====================
+
+### Listar obrigações
+GET {{baseUrl}}/api/obrigacoes
+
+### Buscar por Id (200 OK ou 404 Not Found)
+GET {{baseUrl}}/api/obrigacoes/1
+
+### Buscar Id inexistente (404 Not Found)
+GET {{baseUrl}}/api/obrigacoes/9999
+
+### Cadastrar obrigação (201 Created) — use uma data de hoje em diante
+POST {{baseUrl}}/api/obrigacoes
+Content-Type: application/json
+
+{
+  "descricao": "DAS - Simples Nacional 12/2026",
+  "valor": 1850.75,
+  "dataVencimento": "2027-01-20",
+  "paga": false,
+  "empresaId": 1
+}
+
+### Atualizar obrigação (200 OK)
+PUT {{baseUrl}}/api/obrigacoes/1
+Content-Type: application/json
+
+{
+  "descricao": "DAS - Simples Nacional 12/2026 (retificado)",
+  "valor": 1920.40,
+  "dataVencimento": "2027-01-20",
+  "paga": true,
+  "empresaId": 1
+}
+
+### Valor negativo (400 Bad Request — regra de negócio)
+POST {{baseUrl}}/api/obrigacoes
+Content-Type: application/json
+
+{
+  "descricao": "FGTS 12/2026",
+  "valor": -10,
+  "dataVencimento": "2027-01-07",
+  "paga": false,
+  "empresaId": 1
+}
+
+### Data retroativa (400 Bad Request — regra de negócio)
+POST {{baseUrl}}/api/obrigacoes
+Content-Type: application/json
+
+{
+  "descricao": "GPS 10/2026",
+  "valor": 500.00,
+  "dataVencimento": "2020-01-01",
+  "paga": false,
+  "empresaId": 1
+}
+
+### Excluir empresa com obrigações (400 Bad Request — regra de negócio)
+DELETE {{baseUrl}}/api/empresas/1
+
+### Excluir obrigação (204 No Content)
+DELETE {{baseUrl}}/api/obrigacoes/1
